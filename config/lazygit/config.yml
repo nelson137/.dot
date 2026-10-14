@@ -5,6 +5,8 @@ os:
 
 git:
   overrideGpg: true
+  diffRenderers:
+    - command: delta --dark --paging=never --line-numbers
 
 gui:
   commitGraphStyle: detailed
