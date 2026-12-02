@@ -31,7 +31,7 @@ local rust_analyzer_settings = {
 return {
     pack = {
         src = { github = 'mrcjkb/rustaceanvim' },
-        version = vim.version.range('^6'),
+        version = vim.version.range('^9'),
     },
 
     spec = {
