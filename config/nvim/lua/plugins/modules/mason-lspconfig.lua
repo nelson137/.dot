@@ -20,7 +20,6 @@ return {
             local opts = {
                 automatic_enable = {
                     exclude = {
-                        'rust_analyzer',
                         'ts_ls',
                     },
                 },
@@ -32,7 +31,7 @@ return {
                     'lua_ls',
                     -- 'netcoredbg', -- Mason can't install packages from 3rd-party registries
                     -- 'roslyn', -- Mason can't install packages from 3rd-party registries
-                    'rust_analyzer',
+                    -- 'rust_analyzer', -- rustaceanvim recommends not using mason
                     'ts_ls',
                 },
             }
