@@ -25,7 +25,7 @@ return {
                     json5 = { 'prettier' },
                     jsonc = { 'prettier' },
                     lua = { 'stylua' },
-                    -- python = { 'ruff_format' },
+                    python = { 'isort', 'ruff_format' },
                     rust = { 'rustfmt' },
                     svelte = { 'prettier' },
                     typescript = { 'prettier' },
