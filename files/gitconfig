@@ -9,6 +9,9 @@
 [includeIf "gitdir:/Users/nelson/.herdr/worktrees/"]
 	path = ~/.gitconfig.vu
 
+[branch]
+	# simple: only set an upstream when the remote branch has the same name as the new branch
+	autoSetupMerge = simple
 [color]
 	diff = auto
 	status = auto
