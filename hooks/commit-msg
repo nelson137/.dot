@@ -2,7 +2,7 @@
 
 # Print the first line that is non-blank or whitespace only
 # Putting the result in a variable trims surrounding whitespace
-msg="$(cat "$1" | sed -n '/^\s*$/!{p;q}')"
+msg="$(cat "$1" | sed -n '/^\s*$/!{p;q;}')"
 
 # The number of characers in msg
 msg_len="$(printf "${msg}" | wc -m)"
