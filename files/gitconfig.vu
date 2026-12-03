@@ -8,7 +8,7 @@
 [gpg]
 	format = ssh
 [http "https://tfs.p.vu.local"]
-	sslcainfo = ~/.ssl/certs/vu-chain2021.pem
+	sslCAInfo = ~/.ssl/certs/vu-root-ca.pem
 [user]
 	email = nelson.earle@veteransunited.com
 	signingKey = ~/.ssh/id_ed25519_vu
