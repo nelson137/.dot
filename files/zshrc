@@ -190,7 +190,8 @@ export NVM_DIR="$HOME/.nvm"
 
 if (( $+commands[fnm] )); then
     eval "$(fnm env --shell=zsh --use-on-cd)"
-    eval "$(fnm completions --shell=zsh)"
+    # Homebrew's fnm ships a completion file, so only generate one when none is registered.
+    (( $+_comps[fnm] )) || eval "$(fnm completions --shell=zsh)"
 fi
 
 # Bun
