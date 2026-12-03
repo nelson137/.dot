@@ -40,5 +40,7 @@
 	autoSetupRemote = true
 [rebase]
 	autoStash = true
+[url "git@github.com:"]
+	insteadOf = https://github.com/
 [user]
 	name = Nelson Earle

@@ -9,6 +9,9 @@
 	format = ssh
 [http "https://tfs.p.vu.local"]
 	sslCAInfo = ~/.ssl/certs/vu-root-ca.pem
+[url "https://tfs.p.vu.local/"]
+	# Kerberos only has a service name for tfs.p.vu.local, so the redchimney alias cannot authenticate
+	insteadOf = https://tfs.redchimney.com/
 [user]
 	email = nelson.earle@veteransunited.com
 	signingKey = ~/.ssh/id_ed25519_vu
