@@ -47,7 +47,7 @@ if [[ $SHLVL == 1 ]]; then
         "$HOME"/{.dot,.bun,go,.local}/bin
     )
     export PATH="${(j/:/)path_prepend}:$PATH"
-    unset path_additions
+    unset path_prepend
 fi
 
 # Read the default toolchain from rustup's settings instead of running `rustc --print sysroot`.
