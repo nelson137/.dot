@@ -5,6 +5,8 @@
 	sshCommand = ssh -i ~/.ssh/id_ed25519_vu
 [credential]
 	username = nelson.earle
+[credential "https://tfs.p.vu.local"]
+	provider = generic
 [gpg]
 	format = ssh
 [http "https://tfs.p.vu.local"]
