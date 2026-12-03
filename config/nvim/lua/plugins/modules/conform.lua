@@ -26,7 +26,7 @@ return {
                     jsonc = { 'prettier' },
                     lua = { 'stylua' },
                     python = { 'isort', 'ruff_format' },
-                    rust = { 'rustfmt' },
+                    rust = { lsp_format = 'prefer' },
                     svelte = { 'prettier' },
                     typescript = { 'prettier' },
                     ['_'] = { 'trim_newlines', 'trim_whitespace' },
