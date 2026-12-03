@@ -51,7 +51,7 @@ done
 
 # Link config directories
 declare -a CONFIG_ITEMS
-CONFIG_ITEMS=(nvim starship.toml)
+CONFIG_ITEMS=(nvim)
 case "$(uname -sr)" in
     Darwin\ *)
         CONFIG_ITEMS+=()

@@ -43,11 +43,7 @@ return {
         },
 
         after = function()
-            require('toggleterm').setup({
-                on_create = function()
-                    vim.env.NO_STARSHIP = '1'
-                end,
-            })
+            require('toggleterm').setup({})
         end,
     },
 }
