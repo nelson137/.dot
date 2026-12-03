@@ -189,6 +189,27 @@ if (( $+commands[fnm] )); then
     eval "$(fnm env --shell=zsh --use-on-cd)"
     # Homebrew's fnm ships a completion file, so only generate one when none is registered.
     (( $+_comps[fnm] )) || eval "$(fnm completions --shell=zsh)"
+
+    # Once a month, delete fnm's per-shell symlinks from before the last boot. fnm makes one
+    # for every shell and never removes them, and none that old can belong to a running shell.
+    () {
+        local dir=${FNM_MULTISHELL_PATH:h} month=${(%):-%D{%Y-%m}} boot
+        local stamp=$dir.pruned
+        [[ ${dir:t} == fnm_multishells && -d $dir ]] || return
+        [[ -r $stamp && "$(< $stamp)" == $month ]] && return
+        print -r -- $month > $stamp
+        {
+            case $OSTYPE in
+                darwin*) boot=${${"$(sysctl -n kern.boottime)"#*sec = }%%,*} ;;
+                linux*) boot=${${(M)${(f)"$(</proc/stat)"}:#btime *}#btime } ;;
+            esac
+            [[ $boot == <-> ]] || exit
+            zmodload zsh/datetime
+            zmodload -F zsh/files b:zf_rm
+            local -a stale=( $dir/*(N@ms+$(( EPOCHSECONDS - boot ))) )
+            (( $#stale )) && zf_rm -f -- $stale
+        } &!
+    }
 fi
 
 # Bun
