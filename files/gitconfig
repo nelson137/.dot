@@ -6,6 +6,8 @@
 	path = ~/.gitconfig.vu
 [includeIf "gitdir:/opt/code/pdt/"]
 	path = ~/.gitconfig.vu
+[includeIf "gitdir:/Users/nelson/.herdr/worktrees/"]
+	path = ~/.gitconfig.vu
 
 [color]
 	diff = auto
