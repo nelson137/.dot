@@ -26,7 +26,7 @@ export QT_QPA_PLATFORM=offscreen
 export QT_QPA_FONTDIR=/usr/share/fonts
 
 # Less
-LESSHISTFILE="$HOME/.local/share/less/lesshst"
+export LESSHISTFILE="$HOME/.local/state/less/lesshst"
 
 ######################################################################
 # System

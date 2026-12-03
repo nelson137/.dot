@@ -203,6 +203,9 @@ fi
 # Create vim undodir if it doesn't exist
 [[ ! -d ~/.vim/undodir ]] && mkdir -p ~/.vim/undodir
 
+# Create the less history dir if it doesn't exist, since less won't
+[[ ! -d ${LESSHISTFILE:h} ]] && mkdir -p ${LESSHISTFILE:h}
+
 # Shell extras
 source "$HOME/.dot/shell/extras"
 
