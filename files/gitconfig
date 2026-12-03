@@ -1,14 +1,5 @@
 # vim: ft=gitconfig noet
 
-[include]
-	path = ~/.gitconfig.personal
-[includeIf "gitdir:/opt/code/work/"]
-	path = ~/.gitconfig.vu
-[includeIf "gitdir:/opt/code/pdt/"]
-	path = ~/.gitconfig.vu
-[includeIf "gitdir:/Users/nelson/.herdr/worktrees/"]
-	path = ~/.gitconfig.vu
-
 [branch]
 	# simple: only set an upstream when the remote branch has the same name as the new branch
 	autoSetupMerge = simple
@@ -44,3 +35,12 @@
 	insteadOf = https://github.com/
 [user]
 	name = Nelson Earle
+
+[include]
+	path = ~/.gitconfig.personal
+[includeIf "gitdir:/opt/code/work/"]
+	path = ~/.gitconfig.vu
+[includeIf "gitdir:/opt/code/pdt/"]
+	path = ~/.gitconfig.vu
+[includeIf "gitdir:/Users/nelson/.herdr/worktrees/"]
+	path = ~/.gitconfig.vu
