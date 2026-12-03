@@ -8,8 +8,8 @@ else
     alias desktop='cd ~/Desktop'
 fi
 
-case "$(uname -s)" in
-    Darwin*)
+case "$OSTYPE" in
+    darwin*)
         alias win10wine='MTL_HUD_ENABLED=0 WINEESYNC=1 WINEPREFIX=/opt/Windows10 /usr/local/opt/game-porting-toolkit/bin/wine64'
         ;;
     *) ;;
@@ -58,9 +58,9 @@ alias zathura='zathura --fork'
 # Command Aliases | LS
 
 LS="command ls -vhp"
-case "$(uname -s)" in
-    Linux*) LS="$LS --color=auto --time-style=long-iso --group-directories-first" ;;
-    Darwin*) LS="$LS -G" ;;
+case "$OSTYPE" in
+    linux*) LS="$LS --color=auto --time-style=long-iso --group-directories-first" ;;
+    darwin*) LS="$LS -G" ;;
 esac
 alias ls="$LS"
 alias la="$LS -A"
@@ -241,8 +241,8 @@ alias grt='cd "$(git rev-parse --show-toplevel || echo .)"'
 #
 # Get the current battery stats.
 #
-case "$(uname -s)" in
-Darwin*)
+case "$OSTYPE" in
+darwin*)
 ;;
 *)
 battery() {
@@ -266,8 +266,8 @@ ckeys() {
 #
 # Print the default gateway on the primary interface.
 #
-case "$(uname -s)" in
-Darwin*)
+case "$OSTYPE" in
+darwin*)
 default_gateway() {
     route -n get default | awk '$1 == "gateway:" { print $2 }'
 }
@@ -283,8 +283,8 @@ esac
 #
 # Run `feh` with sensible arguments.
 #
-case "$(uname -s)" in
-Darwin)
+case "$OSTYPE" in
+darwin*)
 ;;
 *)
 feh() {
@@ -297,8 +297,8 @@ esac
 #
 # Show the creation time of the given paths.
 #
-case "$(uname -s)" in
-Darwin)
+case "$OSTYPE" in
+darwin*)
 file_birth() {
     stat -f '%SB' -t '%Y-%m-%d %I:%M:%S %p' "$@"
 }
@@ -360,8 +360,8 @@ gcl() {
 #
 # Print public and private ip addresses.
 #
-case "$(uname -s)" in
-Darwin)
+case "$OSTYPE" in
+darwin*)
 getip() {
     echo "Public:  $(curl -s https://icanhazip.com)"
     echo -n "Private:"

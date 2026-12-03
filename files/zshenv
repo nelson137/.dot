@@ -32,8 +32,8 @@ LESSHISTFILE="$HOME/.local/share/less/lesshst"
 # System
 ######################################################################
 
-case "$(uname -s)" in
-    Darwin*)
+case "$OSTYPE" in
+    darwin*)
         export XDG_CONFIG_HOME="$HOME/.config"
         ;;
     *)
