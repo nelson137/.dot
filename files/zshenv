@@ -17,13 +17,15 @@ fi
 export PYTHON_HISTORY="$HOME/.local/share/python/python_history"
 export PYTHONDONTWRITEBYTECODE=1
 
-# Vagrant
-# Give vagrant access to WSL features
-export VAGRANT_WSL_ENABLE_WINDOWS_ACCESS=1
+if [[ $OSTYPE == linux* ]]; then
+    # Vagrant
+    # Give vagrant access to WSL features
+    export VAGRANT_WSL_ENABLE_WINDOWS_ACCESS=1
 
-# Phantomjs
-export QT_QPA_PLATFORM=offscreen
-export QT_QPA_FONTDIR=/usr/share/fonts
+    # Phantomjs
+    export QT_QPA_PLATFORM=offscreen
+    export QT_QPA_FONTDIR=/usr/share/fonts
+fi
 
 # Less
 export LESSHISTFILE="$HOME/.local/state/less/lesshst"
