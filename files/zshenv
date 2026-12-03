@@ -7,6 +7,11 @@ if [[ $SHLVL == 1 ]]; then
     [[ -d "$HOME/.cargo" ]] && source "$HOME/.cargo/env"
 fi
 
+# Node
+if [[ -r "$HOME/.ssl/certs/vu-root-ca.pem" ]]; then
+    export NODE_EXTRA_CA_CERTS="$HOME/.ssl/certs/vu-root-ca.pem"
+fi
+
 # Python
 [[ -f "$HOME/.pythonrc" ]] && export PYTHONSTARTUP="$HOME/.pythonrc"
 export PYTHON_HISTORY="$HOME/.local/share/python/python_history"
