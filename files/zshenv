@@ -49,6 +49,10 @@ if [[ $SHLVL == 1 ]]; then
     unset path_additions
 fi
 
-if command -v rustc &>/dev/null; then
-    export DYLD_LIBRARY_PATH="$(rustc --print sysroot)/lib:$DYLD_LIBRARY_PATH"
-fi
+# Read the default toolchain from rustup's settings instead of running `rustc --print sysroot`.
+() {
+    local settings="$HOME/.rustup/settings.toml" MATCH MBEGIN MEND
+    local -a match mbegin mend
+    [[ -r $settings && "$(< $settings)" =~ 'default_toolchain = "([^"]+)"' ]] || return
+    export DYLD_LIBRARY_PATH="$HOME/.rustup/toolchains/$match[1]/lib:$DYLD_LIBRARY_PATH"
+}
