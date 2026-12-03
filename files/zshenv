@@ -40,10 +40,6 @@ case "$OSTYPE" in
         ;;
 esac
 
-if command -v nvim &>/dev/null; then
-    export EDITOR=nvim
-fi
-
 export PAGER='less -XF'
 
 if [[ $SHLVL == 1 ]]; then

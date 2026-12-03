@@ -128,6 +128,11 @@ prompt adam1
 # User configuration
 ######################################################################
 
+# Must come after Homebrew is on PATH, otherwise nvim may not be found.
+if command -v nvim &>/dev/null; then
+    export EDITOR=nvim
+fi
+
 #region FZF
 if command -v fzf &>/dev/null; then
 
