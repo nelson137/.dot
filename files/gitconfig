@@ -18,8 +18,12 @@
 	ui = auto
 [core]
 	editor = nvim
-[credential]
-	helper = store #cache --timeout=2592000 # 30 days
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
 [fetch]
 	prune = true
 [init]
