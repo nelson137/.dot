@@ -1,6 +1,6 @@
 # vim: ft=gitconfig noet
 
-[includeIf "gitdir:/"]
+[include]
 	path = ~/.gitconfig.personal
 [includeIf "gitdir:/opt/code/work/"]
 	path = ~/.gitconfig.vu
