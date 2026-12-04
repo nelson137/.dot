@@ -179,7 +179,7 @@ fi
 #endregion FZF
 
 # Tmux
-tmux start-server &!
+(( $+commands[tmux] )) && tmux start-server &!
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
