@@ -51,11 +51,15 @@ local function root_dir(filename, default)
     return root
 end
 
--- rustaceanvim's default settings, plus the linked projects.
+-- rustaceanvim's default settings, overridden by the project's local settings
+-- file (`.vscode/settings.json` or `codesettings.json`), plus the linked
+-- projects.
 local function settings(project_root, default_settings)
     local server = require('rustaceanvim.config.server')
     local opts = { default_settings = default_settings }
     local result = server.load_rust_analyzer_settings(project_root, opts)
+    local codesettings = require('codesettings')
+    result = codesettings.with_local_settings('rust-analyzer', { settings = result }).settings
     if has_cargo_script then
         result['rust-analyzer'].linkedProjects = vim.deepcopy(linked_projects)
     end
