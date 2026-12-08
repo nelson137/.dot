@@ -1,5 +1,8 @@
 -- Tree file explorer
 
+---@module 'nui.tree'
+---@module 'neo-tree'
+
 vim.pack.add({
     { src = 'https://github.com/nvim-lua/plenary.nvim' },
     { src = 'https://github.com/MunifTanjim/nui.nvim' },
@@ -12,8 +15,10 @@ setmetatable(P, {
     __call = function() return require('neo-tree') end,
 })
 
----@module 'neo-tree'
----@module 'nui.tree'
+local function handle_file_moved(data)
+    require('snacks').rename.on_rename_file(data.source, data.destination)
+end
+
 ---@type neotree.Config
 local opts = {
     close_if_last_window = true,
@@ -194,6 +199,10 @@ local opts = {
                 ['<C-r>'] = 'noop'
             }
         },
+    },
+    event_handlers = {
+        { event = 'file_moved',   handler = handle_file_moved },
+        { event = 'file_renamed', handler = handle_file_moved },
     },
 }
 
