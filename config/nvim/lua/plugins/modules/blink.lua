@@ -39,6 +39,9 @@ return {
                 },
                 signature = {
                     enabled = true,
+                    trigger = {
+                        show_on_insert = true,
+                    },
                     window = { show_documentation = true },
                 },
                 snippets = {
