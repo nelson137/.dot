@@ -68,9 +68,6 @@ local on_attach = function(ev)
     map({ 'n', 'v' }, '<Leader>.', vim.lsp.buf.code_action, 'code action')
     map('n', '<Leader>r', vim.lsp.buf.rename, 'rename symbol')
 
-    -- Code info
-    vim.keymap.set('i', '<c-k>', vim.lsp.buf.signature_help, key_opts)
-
     -- Jump to code
     map('n', '<Leader>gd', telescope.lsp_definitions, 'jump to definition(s)')
     map('n', '<Leader>gD', telescope.lsp_type_definitions, 'jump to type definition(s)')
